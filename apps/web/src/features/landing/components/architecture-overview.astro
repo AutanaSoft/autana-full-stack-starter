@@ -1,0 +1,71 @@
+---
+import { CheckIcon } from 'lucide-react'
+import SectionHeading from './section-heading.astro'
+
+// Building blocks and their responsibilities (architecture docs, §5.1).
+const layers = [
+  {
+    title: 'Apps',
+    blocks: [
+      { name: 'apps/web', description: 'Public pages' },
+      { name: 'apps/app', description: 'Dashboard' },
+      { name: 'apps/api', description: 'REST API and auth' },
+    ],
+  },
+  {
+    title: 'Packages',
+    blocks: [
+      { name: 'packages/ui', description: 'Shared components' },
+      { name: 'packages/schemas', description: 'Shared contracts' },
+    ],
+  },
+  {
+    title: 'External',
+    blocks: [{ name: 'PostgreSQL', description: 'Owned by the API only' }],
+  },
+]
+
+const principles = [
+  'Every deployable app lives in apps/, every shared piece in packages/.',
+  'The API is the only owner of the database; the frontends go through it.',
+  'The public site and the dashboard deploy and evolve independently.',
+  'The architecture is documented with arc42 in docs/architecture.',
+]
+---
+
+<section id="architecture" class="scroll-mt-14 border-t" aria-labelledby="architecture-heading">
+  <div class="mx-auto grid max-w-6xl items-start gap-10 px-6 py-20 md:py-24 lg:grid-cols-2">
+    <div class="grid gap-8">
+      <SectionHeading
+        id="architecture-heading"
+        label="Architecture"
+        title="Clear boundaries from the first commit"
+        description="Each block has one responsibility and its dependencies flow in one direction, so the codebase stays easy to follow as it grows."
+      />
+      <ul class="grid gap-3">
+        {principles.map((principle) => (
+          <li class="flex gap-3 text-sm">
+            <CheckIcon className="mt-0.5 size-4 shrink-0 text-primary dark:text-primary-foreground" />
+            {principle}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="grid gap-3 rounded-xl bg-muted/50 p-4 ring-1 ring-foreground/10 md:p-6">
+      {layers.map((layer) => (
+        <div class="grid gap-2">
+          <p class="text-xs font-medium tracking-widest text-muted-foreground uppercase">{layer.title}</p>
+          <ul class="grid gap-2 sm:grid-cols-3">
+            {layer.blocks.map((block) => (
+              <li class="grid gap-0.5 rounded-xl bg-card px-3 py-2.5 ring-1 ring-foreground/10">
+                <code class="font-mono text-xs font-medium">{block.name}</code>
+                <span class="text-xs text-muted-foreground">{block.description}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

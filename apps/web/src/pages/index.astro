@@ -1,0 +1,19 @@
+---
+import ArchitectureOverview from '@/features/landing/components/architecture-overview.astro'
+import FeaturesGrid from '@/features/landing/components/features-grid.astro'
+import Hero from '@/features/landing/components/hero.astro'
+import QuickStart from '@/features/landing/components/quick-start.astro'
+import TechStack from '@/features/landing/components/tech-stack.astro'
+import Layout from '@/layouts/main.astro'
+---
+
+<Layout
+  title="Autana Full Stack Starter"
+  description="A typed full-stack monorepo with a NestJS API, a static Astro site and a React dashboard, ready to clone and extend."
+>
+  <Hero />
+  <TechStack />
+  <FeaturesGrid />
+  <ArchitectureOverview />
+  <QuickStart />
+</Layout>

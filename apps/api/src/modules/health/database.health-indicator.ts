@@ -1,0 +1,29 @@
+import { Injectable } from '@nestjs/common'
+import { InjectDrizzle } from '@nestjs/drizzle'
+import { HealthIndicatorService } from '@nestjs/terminus'
+import { sql } from 'drizzle-orm'
+import type { Database } from '../../database/database.js'
+
+/**
+ * Checks that PostgreSQL answers a query. Terminus has no indicator for
+ * Drizzle, so it runs `select 1` through the injected client.
+ */
+@Injectable()
+export class DatabaseHealthIndicator {
+  constructor(
+    private readonly indicators: HealthIndicatorService,
+    @InjectDrizzle() private readonly db: Database
+  ) {}
+
+  isHealthy(key: string) {
+    return (
+      this.indicators
+        .check(key)
+        // Returns nothing: the result of attempt() is copied into the check result.
+        .attempt(async () => {
+          await this.db.execute(sql`select 1`)
+        })
+        .withTimeout('1s')
+    )
+  }
+}

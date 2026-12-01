@@ -1,0 +1,19 @@
+---
+interface Props {
+  /** Id of the heading, referenced by the section's aria-labelledby. */
+  id: string
+  label: string
+  title: string
+  description: string
+}
+
+const { id, label, title, description } = Astro.props
+---
+
+<div class="grid max-w-2xl gap-3">
+  <p class="text-xs font-medium tracking-widest text-primary uppercase dark:text-primary-foreground/80">{label}</p>
+  <h2 id={id} class="text-2xl font-semibold tracking-tight text-balance md:text-3xl">
+    {title}
+  </h2>
+  <p class="text-base text-pretty text-muted-foreground">{description}</p>
+</div>

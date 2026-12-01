@@ -1,0 +1,33 @@
+---
+import { Badge } from '@autana/ui/components/badge'
+
+// Without versions: they would need updating by hand on every upgrade. They are listed in the architecture docs (§4.2).
+const groups = [
+  { title: 'API', items: ['NestJS', 'Express', 'Drizzle ORM', 'PostgreSQL', 'Better Auth', 'Zod'] },
+  {
+    title: 'Frontend',
+    items: ['Astro', 'React', 'Vite', 'React Router', 'TanStack Query', 'shadcn/ui', 'Base UI', 'Tailwind CSS'],
+  },
+  { title: 'Tooling', items: ['pnpm', 'Turborepo', 'TypeScript', 'Vitest', 'oxlint', 'Prettier', 'Husky'] },
+]
+---
+
+<section class="mx-auto w-full max-w-6xl px-6 py-12" aria-labelledby="tech-stack-heading">
+  <h2 id="tech-stack-heading" class="sr-only">
+    Built with
+  </h2>
+  <div class="grid gap-3">
+    {groups.map((group) => (
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="w-full shrink-0 sm:w-24 text-xs font-medium tracking-widest text-muted-foreground uppercase">
+          {group.title}
+        </span>
+        {group.items.map((item) => (
+          <Badge variant="secondary" className="h-6 px-2.5">
+            {item}
+          </Badge>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>

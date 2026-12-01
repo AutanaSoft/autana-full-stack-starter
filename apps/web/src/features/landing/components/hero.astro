@@ -1,0 +1,76 @@
+---
+import { buttonVariants } from '@autana/ui/components/button'
+import { ArrowRightIcon } from 'lucide-react'
+
+// Development addresses of each app (architecture docs, §7.1).
+const commands = ['pnpm install', 'pnpm db:migrate', 'pnpm dev']
+const addresses = [
+  { app: 'web', url: 'http://localhost:4321' },
+  { app: 'app', url: 'http://localhost:5173' },
+  { app: 'api', url: 'http://localhost:3000/v1' },
+]
+---
+
+<section class="mx-auto w-full max-w-6xl px-6 pt-10 md:pt-16" aria-labelledby="hero-heading">
+  <div class="relative overflow-hidden rounded-2xl bg-linear-to-br from-primary/10 via-primary/5 to-card p-6 ring-1 ring-primary/20 md:p-12">
+    <!-- Soft light in the corner, in the accent color of the theme. -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-24 -right-20 size-96 rounded-full bg-primary opacity-15 blur-3xl"
+    ></div>
+    <div class="relative grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
+      <div class="grid gap-6">
+        <p class="text-xs font-semibold tracking-widest text-primary uppercase dark:text-primary-foreground/80">
+          Full-stack starter
+        </p>
+        <h1 id="hero-heading" class="text-4xl font-semibold tracking-tight text-balance md:text-5xl">
+          Start your next product on a solid, typed base
+        </h1>
+        <p class="max-w-xl text-base text-pretty text-muted-foreground md:text-lg">
+          A monorepo with a NestJS API, a static Astro site and a React dashboard that share the same components and the
+          same contracts. Ready to clone, run and extend.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#quick-start" class={buttonVariants({ size: 'lg', className: 'px-4' })}>
+            Get started
+            <ArrowRightIcon data-icon="inline-end" />
+          </a>
+          <a href="#features" class={buttonVariants({ variant: 'outline', size: 'lg', className: 'px-4' })}>
+            Explore features
+          </a>
+        </div>
+      </div>
+
+      <figure class="overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
+        <figcaption class="flex items-center gap-2 border-b px-4 py-3">
+          <span aria-hidden="true" class="flex gap-1.5">
+            <span class="size-2.5 rounded-full bg-muted-foreground/30"></span>
+            <span class="size-2.5 rounded-full bg-muted-foreground/30"></span>
+            <span class="size-2.5 rounded-full bg-muted-foreground/30"></span>
+          </span>
+          <span class="ml-2 font-mono text-xs text-muted-foreground">Terminal</span>
+        </figcaption>
+        <div class="grid gap-4 p-4 font-mono text-xs leading-relaxed">
+          <ul class="grid gap-1">
+            {commands.map((command) => (
+              <li>
+                <span aria-hidden="true" class="text-muted-foreground select-none">
+                  ${' '}
+                </span>
+                {command}
+              </li>
+            ))}
+          </ul>
+          <dl class="grid gap-1 border-t pt-4">
+            {addresses.map((address) => (
+              <div class="flex gap-3">
+                <dt class="w-8 text-muted-foreground">{address.app}</dt>
+                <dd>{address.url}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>

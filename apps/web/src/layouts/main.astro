@@ -1,0 +1,44 @@
+---
+import '@autana/ui/globals.css'
+import SiteFooter from '@/components/site-footer.astro'
+import SiteHeader from '@/components/site-header.astro'
+
+interface Props {
+  title: string
+  /** Summary of the page for search engines and link previews. */
+  description?: string
+}
+
+const { title, description } = Astro.props
+---
+
+<html lang="en" class="scroll-smooth motion-reduce:scroll-auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <script is:inline>
+      // Applies the theme class before the first paint: the stored 'dark' or 'light' choice, else the system preference.
+      ;(() => {
+        try {
+          const stored = localStorage.getItem('theme')
+          const isExplicit = stored === 'dark' || stored === 'light'
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          document.documentElement.classList.add(isExplicit ? stored : prefersDark ? 'dark' : 'light')
+        } catch {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div class="flex min-h-svh flex-col">
+      <SiteHeader />
+      <!-- A flex column, so a page can fill the space between the header and the footer with flex-1. -->
+      <main class="flex flex-1 flex-col">
+        <slot />
+      </main>
+      <SiteFooter />
+    </div>
+  </body>
+</html>

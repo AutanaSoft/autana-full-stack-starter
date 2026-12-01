@@ -1,0 +1,38 @@
+---
+import { buttonVariants } from '@autana/ui/components/button'
+import { LayersIcon } from 'lucide-react'
+
+// Absolute anchors, so the links also work from pages other than the home page.
+const links = [
+  { label: 'Features', href: '/#features' },
+  { label: 'Architecture', href: '/#architecture' },
+  { label: 'Quick start', href: '/#quick-start' },
+]
+---
+
+<header class="sticky top-0 z-40 border-b bg-background/80 backdrop-blur">
+  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-6 px-6">
+    <a
+      href="/"
+      class="flex items-center gap-2 rounded-lg font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+    >
+      <span class="grid size-7 place-items-center rounded-lg bg-primary/10 text-primary dark:bg-primary/30 dark:text-primary-foreground">
+        <LayersIcon className="size-4" />
+      </span>
+      Autana Starter
+    </a>
+    <nav aria-label="Main" class="hidden items-center gap-6 text-sm text-muted-foreground md:flex">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class="rounded-md outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+    <a href="/#quick-start" class={buttonVariants()}>
+      Get started
+    </a>
+  </div>
+</header>

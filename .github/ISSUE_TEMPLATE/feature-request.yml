@@ -1,0 +1,11 @@
+name: Propuesta
+description: Una mejora de la base o de las convenciones de la plantilla.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Propuesta
+      description: Qué cambiarías y qué problema resuelve. La plantilla no incluye funcionalidades de negocio.
+    validations:
+      required: true

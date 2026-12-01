@@ -1,0 +1,35 @@
+{
+  "name": "@autana/schemas",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    "./auth/*": {
+      "types": "./dist/auth/*.d.ts",
+      "default": "./dist/auth/*.js"
+    },
+    "./common/*": {
+      "types": "./dist/common/*.d.ts",
+      "default": "./dist/common/*.js"
+    },
+    "./health/*": {
+      "types": "./dist/health/*.d.ts",
+      "default": "./dist/health/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch --preserveWatchOutput",
+    "lint": "oxlint --type-aware",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "oxlint": "^1.58.0",
+    "oxlint-tsgolint": "^7.0.2001",
+    "typescript": "~6.0.2",
+    "zod": "^4.6.7"
+  }
+}

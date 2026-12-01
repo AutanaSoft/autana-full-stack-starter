@@ -1,0 +1,67 @@
+---
+import { Card, CardDescription, CardHeader, CardTitle } from '@autana/ui/components/card'
+import { BracesIcon, GlobeIcon, LayoutDashboardIcon, PaletteIcon, ServerIcon, ShieldCheckIcon } from 'lucide-react'
+import SectionHeading from './section-heading.astro'
+
+const features = [
+  {
+    icon: ServerIcon,
+    title: 'REST API',
+    description:
+      'NestJS with Drizzle ORM and PostgreSQL: validated configuration, health checks, rate limiting, CSRF protection and an OpenAPI reference.',
+  },
+  {
+    icon: ShieldCheckIcon,
+    title: 'Authentication',
+    description:
+      'Email and password sign-in with Better Auth, cookie sessions and protected routes, without an external provider.',
+  },
+  {
+    icon: GlobeIcon,
+    title: 'Public site',
+    description: 'Astro renders every page to static HTML. React only runs in the islands that need it.',
+  },
+  {
+    icon: LayoutDashboardIcon,
+    title: 'Dashboard',
+    description:
+      'A React app on the shadcn dashboard block, with sign-in, sign-up, an account page and the API status.',
+  },
+  {
+    icon: BracesIcon,
+    title: 'Shared contracts',
+    description: 'Zod schemas shared by the API and both frontends, so a breaking change fails at compile time.',
+  },
+  {
+    icon: PaletteIcon,
+    title: 'Design system',
+    description: 'shadcn/ui on Base UI and Tailwind CSS, with one theme for every app, in light and dark.',
+  },
+]
+---
+
+<section id="features" class="scroll-mt-14 border-t" aria-labelledby="features-heading">
+  <div class="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:py-24">
+    <SectionHeading
+      id="features-heading"
+      label="Features"
+      title="Everything a new product needs on day one"
+      description="The pieces every full-stack application repeats, already wired together and covered by conventions, so the first commit can be about your product."
+    />
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {features.map((feature) => (
+        <Card>
+          <CardHeader className="gap-3">
+            <div class="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary dark:bg-primary/30 dark:text-primary-foreground">
+              <feature.icon className="size-5" />
+            </div>
+            <CardTitle>
+              <h3>{feature.title}</h3>
+            </CardTitle>
+            <CardDescription>{feature.description}</CardDescription>
+          </CardHeader>
+        </Card>
+      ))}
+    </div>
+  </div>
+</section>
