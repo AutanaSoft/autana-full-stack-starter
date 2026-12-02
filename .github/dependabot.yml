@@ -4,7 +4,18 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # The Nest CLI needs the TypeScript compiler API, which TypeScript 7.0 does
+      # not expose. Stay on TypeScript 6 until @nestjs/cli supports a newer major.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      # Types follow the minimum Node.js version declared in engines.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
+      # Vitest packages share a version and must be updated together.
+      vitest:
+        patterns: ['vitest', '@vitest/*']
       dependencies:
         patterns: ['*']
         update-types: [minor, patch]

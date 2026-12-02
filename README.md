@@ -8,7 +8,7 @@
 
 [![CI](https://github.com/AutanaSoft/autana-full-stack-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/AutanaSoft/autana-full-stack-starter/actions/workflows/ci.yml)
 ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)
-![Node.js 22.23+](https://img.shields.io/badge/node-22.23%2B-339933?logo=nodedotjs&logoColor=white)
+![Node.js 24+](https://img.shields.io/badge/node-24%2B-339933?logo=nodedotjs&logoColor=white)
 ![pnpm 11](https://img.shields.io/badge/pnpm-11-F69220?logo=pnpm&logoColor=white)
 ![TypeScript 6](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
 ![NestJS 12](https://img.shields.io/badge/NestJS-12-E0234E?logo=nestjs&logoColor=white)
@@ -50,8 +50,8 @@ Las versiones y los motivos de cada elección están en la
 
 ## Inicio rápido
 
-Necesitas Node.js 22.23.4 o superior, pnpm 11 y PostgreSQL. `compose.yaml` incluye un servicio de PostgreSQL para
-desarrollo; también puedes usar tu propia instancia.
+Necesitas Node.js 24 o superior, pnpm 11 y PostgreSQL. `compose.yaml` incluye un servicio de PostgreSQL para desarrollo;
+también puedes usar tu propia instancia.
 
 ```bash
 pnpm install

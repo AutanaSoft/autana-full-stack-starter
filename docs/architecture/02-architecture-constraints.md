@@ -2,13 +2,14 @@
 
 ## 2.1 Restricciones técnicas
 
-| Restricción                                   | Motivo                                                                                                                                                 |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Node.js 22.23.4 o superior                    | Versión mínima que requiere Astro 7. Se declara en `engines` de `package.json`.                                                                        |
-| PostgreSQL 18 o superior                      | Primera versión con `uuidv7()` nativa, que genera las claves primarias ([9.5](09-architecture-decisions.md#95-uuidv7-generados-por-la-base-de-datos)). |
-| pnpm como gestor de paquetes                  | Los workspaces y el protocolo `workspace:*` dependen de él. La versión se fija en `packageManager`.                                                    |
-| TypeScript con módulos ESM en todo el código  | Un solo lenguaje y sistema de módulos en todos los workspaces.                                                                                         |
-| Plantillas de monorrepo de shadcn como origen | `apps/web`, `apps/app` y `packages/ui` conservan su configuración por defecto, salvo lo que exigen las convenciones del repositorio.                   |
+| Restricción                                   | Motivo                                                                                                                                                                                                                                                                                                            |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Node.js 24 o superior                         | Versión mínima de ejecución, por encima de la que requiere Astro 7 (22.23.4). Se declara en `engines` de `package.json` y la usa la integración continua. `@types/node` se mantiene en la misma versión mayor, para que los tipos no admitan APIs posteriores al mínimo; Dependabot ignora sus versiones mayores. |
+| PostgreSQL 18 o superior                      | Primera versión con `uuidv7()` nativa, que genera las claves primarias ([9.5](09-architecture-decisions.md#95-uuidv7-generados-por-la-base-de-datos)).                                                                                                                                                            |
+| pnpm como gestor de paquetes                  | Los workspaces y el protocolo `workspace:*` dependen de él. La versión se fija en `packageManager`.                                                                                                                                                                                                               |
+| TypeScript con módulos ESM en todo el código  | Un solo lenguaje y sistema de módulos en todos los workspaces.                                                                                                                                                                                                                                                    |
+| TypeScript 6                                  | El Nest CLI (`@nestjs/cli` 12) depende de `typescript ~6.0.2` y usa la API del compilador, que TypeScript 7.0 no expone. La versión mayor se mantiene hasta que el Nest CLI admita otra; Dependabot ignora las versiones mayores de `typescript`.                                                                 |
+| Plantillas de monorrepo de shadcn como origen | `apps/web`, `apps/app` y `packages/ui` conservan su configuración por defecto, salvo lo que exigen las convenciones del repositorio.                                                                                                                                                                              |
 
 ## 2.2 Restricciones organizativas
 
