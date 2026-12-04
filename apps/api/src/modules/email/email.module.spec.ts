@@ -1,8 +1,10 @@
-import { Global, Module } from '@nestjs/common'
-import { Mailer, MailTransport, ResendTransport, SmtpTransport } from '@nestjs/mail'
+import { Global, Logger, Module } from '@nestjs/common'
+import { MailTransport, ResendTransport, SmtpTransport } from '@nestjs/mail'
 import { Test } from '@nestjs/testing'
 import { mailConfig, type MailConfig } from '../../config/mail.config.js'
 import { EmailModule } from './email.module.js'
+import type { SendEmailParams } from './schemas/send-email.schema.js'
+import { EmailService } from './services/email.service.js'
 
 describe('EmailModule', () => {
   const from = 'no-reply@example.test'
@@ -32,14 +34,9 @@ describe('EmailModule', () => {
     const module = await createModule({ transport: 'resend', from, apiKey: 'test-key' })
     try {
       const to = 'reader@example.test'
-      const url = 'https://example.test/verify?token=test&callbackURL=%2F'
+      const url = 'http://localhost:5173/auth/verify-email?token=test'
       expect(module.get(MailTransport)).toBeInstanceOf(ResendTransport)
-      await module.get(Mailer).send({
-        to,
-        subject: 'Verify your email address',
-        template: 'verify-email',
-        context: { url, label: 'Verify email' },
-      })
+      await module.get(EmailService).send({ to, template: 'verify-email', url })
       expect(fetch).toHaveBeenCalledTimes(1)
       const [requestUrl, init] = fetch.mock.calls[0]!
       const request = new Request(requestUrl, init)
@@ -55,6 +52,28 @@ describe('EmailModule', () => {
     } finally {
       await module.close()
       vi.unstubAllGlobals()
+    }
+  })
+
+  it.each([
+    { to: 'invalid', template: 'password-reset' },
+    { to: 'reader@example.test', template: 'reset-password' },
+    { to: 'reader@example.test', template: 'verify-email', url: 'javascript:alert(1)' },
+  ])('rejects invalid send parameters before reaching the transport', async (params) => {
+    const module = await createModule({ transport: 'smtp', from, url: 'smtp://localhost:1025' })
+    const transport = vi.spyOn(module.get(MailTransport), 'send')
+    const logger = vi.spyOn(Logger.prototype, 'error').mockImplementation(() => {})
+    try {
+      // A call from a JavaScript event publisher may bypass compile-time types.
+      await module.get(EmailService).send(params as SendEmailParams)
+      expect(transport).not.toHaveBeenCalled()
+      expect(logger).toHaveBeenCalledExactlyOnceWith({
+        message: 'Invalid transactional email parameters',
+        code: 'INVALID_EMAIL_PARAMS',
+      })
+    } finally {
+      logger.mockRestore()
+      await module.close()
     }
   })
 })

@@ -2,7 +2,8 @@ import { join } from 'node:path'
 import { Module } from '@nestjs/common'
 import { FileTemplateEngine, MailModule, ResendTransport, SmtpTransport } from '@nestjs/mail'
 import { mailConfig, type MailConfig } from '../../config/mail.config.js'
-import { UserEmailListener } from './user-email.listener.js'
+import { UsersListener } from './listeners/users.listener.js'
+import { EmailService } from './services/email.service.js'
 
 @Module({
   imports: [
@@ -23,6 +24,6 @@ import { UserEmailListener } from './user-email.listener.js'
       }),
     }),
   ],
-  providers: [UserEmailListener],
+  providers: [EmailService, UsersListener],
 })
 export class EmailModule {}
