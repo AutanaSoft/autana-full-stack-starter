@@ -9,12 +9,13 @@ Todas las aplicaciones se ejecutan en la máquina del desarrollador con `pnpm de
 la API ([contexto](03-context-and-scope.md)): `compose.yaml` lo ofrece como contenedor, que cada desarrollador arranca
 cuando lo necesita, o se usa una instancia propia indicada en `DATABASE_URL`.
 
-| Bloque     | Ejecución                                  | Dirección por defecto   |
-| ---------- | ------------------------------------------ | ----------------------- |
-| `apps/api` | Node.js (`nest start --watch`)             | `http://localhost:3000` |
-| `apps/web` | Servidor de desarrollo de Astro            | `http://localhost:4321` |
-| `apps/app` | Servidor de desarrollo de Vite             | `http://localhost:5173` |
-| PostgreSQL | Contenedor `postgres:18` de `compose.yaml` | `localhost:5432`        |
+| Bloque      | Ejecución                                  | Dirección por defecto   |
+| ----------- | ------------------------------------------ | ----------------------- |
+| `apps/api`  | Node.js (`nest start --watch`)             | `http://localhost:3000` |
+| `apps/desk` | Node.js (`nest start --watch`)             | —                       |
+| `apps/web`  | Servidor de desarrollo de Astro            | `http://localhost:4321` |
+| `apps/app`  | Servidor de desarrollo de Vite             | `http://localhost:5173` |
+| PostgreSQL  | Contenedor `postgres:18` de `compose.yaml` | `localhost:5432`        |
 
 - Todas las rutas de la API están bajo `http://localhost:3000/v1`
   ([ruta base](08-crosscutting-concepts/07-api-base-path.md)). La referencia de la API está en

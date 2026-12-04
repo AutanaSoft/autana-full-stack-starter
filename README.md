@@ -43,6 +43,7 @@ Las versiones y los motivos de cada elección están en la
 | Workspace          | Contenido                                                     |
 | ------------------ | ------------------------------------------------------------- |
 | `apps/api`         | API REST con NestJS.                                          |
+| `apps/desk`        | Aplicación de consola NestJS para Windows.                    |
 | `apps/web`         | Páginas públicas con Astro: landing de la plantilla y 404.    |
 | `apps/app`         | Panel de control con React, React Router y shadcn/ui.         |
 | `packages/ui`      | Componentes base de shadcn/ui, estilos globales y utilidades. |

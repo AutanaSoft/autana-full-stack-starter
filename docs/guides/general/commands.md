@@ -9,6 +9,9 @@ Referencia de los scripts del monorrepo y de los hooks de Git. Ejecútalos desde
   `.oxlintrc.json`.
 - `pnpm format`: formatea con Prettier todo el repositorio, incluidos los archivos Markdown y los componentes `.astro`.
 - `pnpm test`: ejecuta las pruebas unitarias de todos los workspaces.
+- `pnpm --filter desk build:sea`: compila `desk` y genera `apps/desk/dist/desk.exe`. Descarga de nodejs.org el
+  ejecutable de Windows de la versión y arquitectura (`x64` o `arm64`) del Node.js utilizado y comprueba su SHA-256.
+  Requiere acceso a Internet. El ejecutable resultante no está firmado; ejecútalo en Windows para comprobarlo.
 - `pnpm --filter api test:e2e`: ejecuta las pruebas end-to-end de la API contra una base PostgreSQL migrada. No forman
   parte de `pnpm test` ni del hook `pre-push`, pero sí de la [integración continua](#integración-continua).
 
