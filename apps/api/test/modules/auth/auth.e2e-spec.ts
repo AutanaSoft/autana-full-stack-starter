@@ -62,7 +62,6 @@ describe('Auth (e2e)', () => {
     const server = app.getHttpServer()
 
     await request(server).post('/v1/auth/sign-in/social').send({}).expect(404)
-    await request(server).post('/v1/auth/request-password-reset').send({}).expect(404)
   })
 
   it('serves the reference of Better Auth with a nonce-based script policy', async () => {

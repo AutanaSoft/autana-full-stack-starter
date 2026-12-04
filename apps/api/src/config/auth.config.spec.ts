@@ -32,4 +32,14 @@ describe('authConfig', () => {
 
     expect(() => authConfig()).toThrow()
   })
+
+  it.each(['ftp://app.example.test', 'https://app.example.test/auth', 'https://user@app.example.test'])(
+    'rejects an APP_PUBLIC_ORIGIN that includes components other than an HTTP(S) origin',
+    (origin) => {
+      vi.stubEnv('BETTER_AUTH_SECRET', secret)
+      vi.stubEnv('APP_PUBLIC_ORIGIN', origin)
+
+      expect(() => authConfig()).toThrow('APP_PUBLIC_ORIGIN')
+    }
+  )
 })

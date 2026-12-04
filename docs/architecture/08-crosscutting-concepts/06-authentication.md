@@ -6,22 +6,27 @@ Se aplica a `apps/api`. La instancia de Better Auth está en `src/modules/auth/a
 
 | Aspecto               | Decisión                                                                                        |
 | --------------------- | ----------------------------------------------------------------------------------------------- |
-| Métodos               | Email y contraseña, sin verificación de email ni recuperación de contraseña                     |
+| Métodos               | Email y contraseña, con verificación y recuperación por correo                                  |
 | Plugins               | `username` (inicio de sesión con nombre de usuario) y `admin` (roles `user` y `admin`, bloqueo) |
 | Rutas                 | `<API_BASE_PATH>/auth/*` (`/v1/auth/*`), declarado como `basePath` en `createAuth()`            |
 | Sesión                | Cookie `better-auth.session_token`, gestionada por Better Auth                                  |
 | Orígenes de confianza | `trustedOrigins` = `CORS_ORIGINS`                                                               |
 
-- **Fuera del alcance.** La verificación de email y la recuperación de contraseña necesitan un servicio de correo, que
-  depende de cada proyecto. Tampoco se definen roles ni permisos propios: los del plugin `admin` son los de partida.
+- **Correo de autenticación.** Better Auth genera y valida los enlaces de verificación y recuperación. El registro envía
+  la verificación y el usuario puede solicitar un reenvío. El inicio de sesión admite cuentas sin verificar. La
+  recuperación envía un enlace y, tras guardar la contraseña nueva, se envía un aviso. El cliente que inicia la
+  recuperación proporciona el destino permitido al que volverá el usuario mediante `redirectTo`.
+- **Eventos de usuario.** `AuthModule` publica `userRegistered` tras confirmar el alta en PostgreSQL. Los callbacks de
+  Better Auth publican `userEmailVerificationRequested`, `userPasswordResetRequested` y `userPasswordReset`.
+  `EmailModule` atiende los tres eventos de correo. Los contratos viven en `src/common/events/user.events.ts`.
 - **Rutas desactivadas.** `disabledPaths`, en `createAuth()`, lista las rutas de Better Auth que no funcionan con esta
-  configuración: inicio de sesión social y cuentas vinculadas, recuperación de contraseña y verificación de email, y
-  `change-email` y `delete-user`, desactivadas por defecto. Con `OPENAPI_ENABLED` en `false` incluye también las dos
-  rutas del plugin `openAPI()` ([documentación de la API](04-api-documentation.md)).
+  configuración: inicio de sesión social y cuentas vinculadas, además de `change-email` y `delete-user`, desactivadas
+  por defecto. Con `OPENAPI_ENABLED` en `false` incluye también las dos rutas del plugin `openAPI()`
+  ([documentación de la API](04-api-documentation.md)).
   - Responden 404 y no aparecen en la referencia de Better Auth. Las rutas de una función configurada no se incluyen en
     `disabledPaths`.
-  - Las rutas con parámetros (`/callback/:id`, `/reset-password/:token`) solo desaparecen de la referencia: por HTTP
-    responden con un error, no con 404.
+  - Las rutas desactivadas con parámetros, como `/callback/:id`, solo desaparecen de la referencia: por HTTP responden
+    con un error, no con 404.
 - **Reglas del registro y de la cuenta.** El registro pide `username`, `name`, `email` y `password`; la actualización de
   la cuenta (`/update-user`), `username` y `name`. Cada campo tiene su esquema en `packages/schemas/src/auth/`, que
   también usan los formularios de [`apps/app`](../05-building-block-view/05-apps-app.md). La API aplica las mismas
@@ -71,4 +76,5 @@ Se aplica a `apps/api`. La instancia de Better Auth está en `src/modules/auth/a
 - **Pruebas.** Las pruebas e2e de `test/modules/auth/` comprueban, sin consultar la base de datos, el guard global, los
   parsers de las demás rutas, que Better Auth responde en `/v1/auth`, las rutas desactivadas, la referencia de Better
   Auth con su CSP y el rechazo de los registros y las actualizaciones de la cuenta inválidos. Los registros, inicios de
-  sesión y actualizaciones válidos necesitan PostgreSQL y no forman parte de la plantilla ([pruebas](02-testing.md)).
+  sesión y restablecimientos válidos se prueban con PostgreSQL y un transporte de correo en memoria
+  ([pruebas](02-testing.md)).

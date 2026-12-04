@@ -9,8 +9,8 @@ Referencia de los scripts del monorrepo y de los hooks de Git. Ejecútalos desde
   `.oxlintrc.json`.
 - `pnpm format`: formatea con Prettier todo el repositorio, incluidos los archivos Markdown y los componentes `.astro`.
 - `pnpm test`: ejecuta las pruebas unitarias de todos los workspaces.
-- `pnpm --filter api test:e2e`: ejecuta las pruebas end-to-end de la API. No forman parte de `pnpm test` ni del hook
-  `pre-push`, pero sí de la [integración continua](#integración-continua).
+- `pnpm --filter api test:e2e`: ejecuta las pruebas end-to-end de la API contra una base PostgreSQL migrada. No forman
+  parte de `pnpm test` ni del hook `pre-push`, pero sí de la [integración continua](#integración-continua).
 
 ## Base de datos
 
@@ -42,5 +42,6 @@ La convención de los mensajes de commit está en las
 ## Integración continua
 
 `.github/workflows/ci.yml` se ejecuta en cada push a `main` y en cada pull request. Instala las dependencias con
-`pnpm install --frozen-lockfile` y ejecuta `pnpm turbo run lint typecheck test build` y `pnpm --filter api test:e2e`. No
-necesita PostgreSQL ni archivos `.env`.
+`pnpm install --frozen-lockfile` y ejecuta `pnpm turbo run lint typecheck test build`. Antes de
+`pnpm --filter api test:e2e`, aplica las migraciones al servicio PostgreSQL del workflow. La configuración de las
+pruebas se proporciona por entorno.

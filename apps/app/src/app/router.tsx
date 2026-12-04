@@ -1,7 +1,7 @@
 import { createBrowserRouter } from 'react-router'
 
 import { accountRoutes } from '@/features/account/routes'
-import { authRoutes } from '@/features/auth/routes'
+import { authRoutes, verifyEmailRoute } from '@/features/auth/routes'
 import { healthRoutes } from '@/features/health/routes'
 import { homeRoutes } from '@/features/home/routes'
 import ErrorBoundary from './error-boundary'
@@ -15,6 +15,7 @@ export const router = createBrowserRouter([
     ErrorBoundary,
     HydrateFallback,
     children: [
+      verifyEmailRoute,
       // Public area, with its own design.
       {
         lazy: { Component: async () => (await import('@/features/auth/pages/layout')).default },

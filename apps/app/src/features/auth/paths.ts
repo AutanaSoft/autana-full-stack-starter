@@ -3,4 +3,5 @@ export const authPaths = {
   root: '/auth',
   signIn: '/auth/sign-in',
   signUp: '/auth/sign-up',
+  verifyEmail: '/auth/verify-email',
 } as const

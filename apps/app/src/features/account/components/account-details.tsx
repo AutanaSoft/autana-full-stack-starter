@@ -1,3 +1,4 @@
+import { Badge } from '@autana/ui/components/badge'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@autana/ui/components/card'
 import { CalendarIcon, MailIcon } from 'lucide-react'
 import type { ComponentProps, ReactNode } from 'react'
@@ -6,6 +7,7 @@ import { formatLongDate } from '../utils/format-date'
 
 type AccountDetailsProps = ComponentProps<typeof Card> & {
   email: string
+  emailVerified: boolean
   createdAt: Date
 }
 
@@ -24,7 +26,7 @@ function DetailRow({ icon, label, children }: { icon: ReactNode; label: string; 
 }
 
 /** Account data that the user can see but not change. */
-export function AccountDetails({ email, createdAt, ...props }: AccountDetailsProps) {
+export function AccountDetails({ email, emailVerified, createdAt, ...props }: AccountDetailsProps) {
   return (
     <Card {...props}>
       <CardHeader>
@@ -34,7 +36,12 @@ export function AccountDetails({ email, createdAt, ...props }: AccountDetailsPro
       <CardContent className="flex-1">
         <dl className="grid gap-4">
           <DetailRow icon={<MailIcon />} label="Email">
-            {email}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="break-all whitespace-normal">{email}</span>
+              <Badge variant={emailVerified ? 'secondary' : 'outline'}>
+                {emailVerified ? 'Verified' : 'Unverified'}
+              </Badge>
+            </div>
           </DetailRow>
           <DetailRow icon={<CalendarIcon />} label="Member since">
             <time dateTime={createdAt.toISOString()}>{formatLongDate(createdAt)}</time>
