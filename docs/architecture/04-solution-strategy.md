@@ -6,9 +6,11 @@ Esta sección resume las elecciones tecnológicas y su motivo. Las restricciones
 
 ## 4.1 Descomposición del sistema
 
-El sistema se divide en una API REST, dos aplicaciones frontend (páginas públicas y panel de control) y dos paquetes
-compartidos (componentes de interfaz y esquemas). Los bloques y sus responsabilidades se detallan en la
-[vista de bloques de construcción](05-building-block-view/README.md#51-nivel-1-sistema-completo).
+El sistema se divide en una API REST, una aplicación de consola, dos aplicaciones frontend (páginas públicas y panel de
+control) y dos paquetes compartidos (componentes de interfaz y esquemas). Los bloques y sus responsabilidades se
+detallan en la [vista de bloques de construcción](05-building-block-view/README.md#51-nivel-1-sistema-completo).
+
+La aplicación de consola `apps/desk` utiliza un contexto standalone de NestJS y se distribuye en Windows con Node SEA.
 
 ## 4.2 Decisiones tecnológicas
 

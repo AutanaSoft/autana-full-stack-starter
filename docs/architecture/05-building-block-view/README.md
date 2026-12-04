@@ -9,6 +9,7 @@ tecnologías de cada bloque se detallan en la [estrategia de solución](../04-so
 autana-full-stack-starter/
 ├── apps/
 │   ├── api/          # API REST, persistencia y autenticación
+│   ├── desk/         # Aplicación de consola independiente
 │   ├── web/          # Páginas públicas de información
 │   └── app/          # Panel de control
 ├── packages/
@@ -22,6 +23,7 @@ Dependencias entre los bloques. PostgreSQL es un sistema externo ([contexto](../
 
 ```mermaid
 flowchart LR
+  desk[apps/desk]
   web[apps/web] --> ui[packages/ui]
   app[apps/app] --> ui
   web -- HTTP --> api[apps/api]
@@ -44,6 +46,7 @@ flowchart LR
 | Bloque             | Responsabilidad                                                                   | Depende de                                    |
 | ------------------ | --------------------------------------------------------------------------------- | --------------------------------------------- |
 | `apps/api`         | Expone la API REST, aplica las reglas de negocio, persiste los datos y autentica. | `packages/schemas`                            |
+| `apps/desk`        | Aplicación de consola standalone redistribuible para Windows.                     | —                                             |
 | `apps/web`         | Páginas públicas de información.                                                  | `packages/ui`, `packages/schemas`, `apps/api` |
 | `apps/app`         | Panel de control para usuarios autenticados.                                      | `packages/ui`, `packages/schemas`, `apps/api` |
 | `packages/ui`      | Componentes base de shadcn/ui, estilos globales y utilidades de interfaz.         | —                                             |

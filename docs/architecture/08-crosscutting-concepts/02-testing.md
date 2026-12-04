@@ -1,6 +1,7 @@
 # 8.2 Pruebas
 
-Se aplica a `apps/api`, la única aplicación con pruebas.
+Se aplica a `apps/api` y `apps/desk`. Las pruebas de `desk` verifican el arranque y el cierre del contexto standalone.
+Las pruebas end-to-end descritas a continuación se aplican a `apps/api`.
 
 | Tipo       | Archivos                     | Se ejecuta en `turbo test` y `pre-push` | Se ejecuta en la integración continua |
 | ---------- | ---------------------------- | --------------------------------------- | ------------------------------------- |
