@@ -17,4 +17,5 @@ Los comandos de cada tipo están en la [guía de comandos](../../guides/general/
   `test/modules/<name>/` refleja `src/modules/<name>/`.
 - `vitest.config.e2e.ts` fija en `test.env` las variables que necesitan las pruebas. `ConfigModule` no sobrescribe las
   variables que ya existen en el entorno, así que el `.env` de cada desarrollador no les afecta.
-- La plantilla no incluye pruebas de integración contra PostgreSQL ([riesgos](../11-risks-and-technical-debt.md)).
+- La integración del correo de autenticación usa PostgreSQL y sustituye el transporte de correo por uno en memoria. La
+  [guía de autenticación](../../guides/api/authentication.md#configurar-y-probar-el-correo) describe cómo ejecutarla.

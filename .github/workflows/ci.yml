@@ -15,6 +15,20 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: autana_full
+        ports:
+          - '5432:5432'
+        options: >-
+          --health-cmd "pg_isready -U postgres -d autana_full"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v7
 
@@ -30,5 +44,7 @@ jobs:
 
       - run: pnpm turbo run lint typecheck test build
 
-      # The e2e tests do not reach PostgreSQL, so no database service is needed.
+      - run: pnpm --filter api db:migrate
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/autana_full
       - run: pnpm --filter api test:e2e

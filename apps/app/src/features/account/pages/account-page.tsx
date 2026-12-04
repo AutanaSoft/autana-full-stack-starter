@@ -32,7 +32,7 @@ export default function AccountPage() {
           isSaved={updateUser.isSuccess}
           error={updateUser.error ? getAuthErrorMessage(updateUser.error) : undefined}
         />
-        <AccountDetails email={user.email} createdAt={user.createdAt} />
+        <AccountDetails email={user.email} emailVerified={user.emailVerified} createdAt={user.createdAt} />
       </div>
     </div>
   )

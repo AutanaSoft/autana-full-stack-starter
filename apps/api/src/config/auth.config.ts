@@ -8,6 +8,14 @@ export const authEnvSchema = z.object({
   BETTER_AUTH_SECRET: z.string().min(32),
   // Public URL of the API, used to build absolute URLs and to trust its own origin.
   BETTER_AUTH_URL: z.url().default('http://localhost:3000'),
+  APP_PUBLIC_ORIGIN: z
+    .url({ protocol: /^https?$/ })
+    .refine((value) => {
+      if (!URL.canParse(value)) return false
+      const url = new URL(value)
+      return value === url.origin || value === `${url.origin}/`
+    }, 'Expected an HTTP(S) origin without credentials, path, query or fragment')
+    .default('http://localhost:5173'),
 })
 
 function buildAuthConfig() {

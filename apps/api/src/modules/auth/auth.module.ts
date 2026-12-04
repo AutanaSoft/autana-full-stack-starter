@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto'
 import { Module } from '@nestjs/common'
 import { getDrizzleToken } from '@nestjs/drizzle'
+import { EventEmitter2 } from '@nestjs/event-emitter'
 import { AuthModule as BetterAuthModule } from '@thallesp/nestjs-better-auth'
 import type { NextFunction, Request, Response } from 'express'
 import { referenceCsp } from '../../common/openapi/reference-csp.js'
@@ -19,14 +20,21 @@ import { AUTH_REFERENCE_PATH, createAuth } from './auth.js'
 @Module({
   imports: [
     BetterAuthModule.forRootAsync({
-      inject: [getDrizzleToken(), appConfig.KEY, authConfig.KEY, corsConfig.KEY, openapiConfig.KEY],
-      useFactory: (db: Database, app: AppConfig, auth: AuthConfig, cors: CorsConfig, openapi: OpenapiConfig) => {
+      inject: [getDrizzleToken(), appConfig.KEY, authConfig.KEY, corsConfig.KEY, openapiConfig.KEY, EventEmitter2],
+      useFactory: (
+        db: Database,
+        app: AppConfig,
+        auth: AuthConfig,
+        cors: CorsConfig,
+        openapi: OpenapiConfig,
+        events: EventEmitter2
+      ) => {
         // Better Auth takes the nonce of its reference page once, in its
         // options, so it is the same for every request of this process,
         // unlike the per-request nonce of /docs. The page only renders the
         // schema built from this configuration, never user content.
         const referenceNonce = randomBytes(16).toString('base64')
-        const instance = createAuth(db, app, auth, cors, openapi, referenceNonce)
+        const instance = createAuth(db, app, auth, cors, openapi, referenceNonce, events)
         const referencePath = `${instance.options.basePath}${AUTH_REFERENCE_PATH}`
 
         return {

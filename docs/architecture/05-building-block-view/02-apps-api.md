@@ -39,6 +39,7 @@ apps/api/
 │       ├── auth/                    # Módulo de partida: Better Auth, sesiones y protección de rutas
 │       │   ├── auth.module.ts       # Monta Better Auth en <API_BASE_PATH>/auth y registra el guard global
 │       │   └── auth.ts              # createAuth(): instancia de Better Auth y su tipo Auth
+│       ├── email/                  # Listeners de correo transaccional, transporte y plantillas
 │       ├── health/                  # Módulo de partida: salud del servicio y de sus dependencias
 │       │   ├── health.module.ts     # Registra Terminus con el retardo de apagado
 │       │   ├── health.controller.ts # GET health (proceso activo) y GET ready (dependencias disponibles)
@@ -76,8 +77,11 @@ apps/api/
 - `AuthModule` envuelve el módulo de `@thallesp/nestjs-better-auth`. La instancia de Better Auth se crea con
   `createAuth()` dentro de su factory, porque el cliente de Drizzle y la configuración llegan por inyección de
   dependencias. Sus reglas están en [Autenticación](../08-crosscutting-concepts/06-authentication.md).
-- `auth` y `health` son los módulos de partida. Los módulos de negocio se añaden en `modules/` con la estructura de
-  `<name>/`.
+- `EmailModule` escucha los eventos de [Autenticación](../08-crosscutting-concepts/06-authentication.md) y renderiza las
+  plantillas con `@nestjs/mail`. Selecciona SMTP o Resend al arrancar. Los listeners envían en segundo plano y registran
+  los fallos sin incluir destinatarios ni enlaces. Los eventos se mantienen en memoria y pueden perderse al reiniciar el
+  proceso.
+- Los módulos de negocio se añaden en `modules/` con la estructura de `<name>/`.
 - Los módulos reciben la configuración inyectando su namespace; las reglas están en
   [Configuración](../08-crosscutting-concepts/01-configuration.md).
 - Las pruebas siguen la organización de `test/` descrita en [Pruebas](../08-crosscutting-concepts/02-testing.md).
