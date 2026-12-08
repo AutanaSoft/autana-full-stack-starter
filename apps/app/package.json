@@ -13,11 +13,11 @@
   "dependencies": {
     "@autana/schemas": "workspace:*",
     "@autana/ui": "workspace:*",
-    "@hookform/resolvers": "^7.0.10",
+    "@hookform/resolvers": "^7.0.12",
     "@tanstack/react-query": "^5.108.4",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "better-auth": "^1.7.29",
-    "lucide-react": "^1.83.0",
+    "lucide-react": "^1.88.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.92.0",
@@ -25,15 +25,15 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.4",
+    "@babel/core": "^8.1.5",
     "@rolldown/plugin-babel": "^0.3.2",
     "@tailwindcss/vite": "^4",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@vitejs/plugin-react": "^6.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "babel-plugin-react-compiler": "^1.0.0",
-    "oxlint": "^1.58.0",
+    "oxlint": "^1.96.0",
     "oxlint-tsgolint": "^7.0.2009",
     "typescript": "~6.0.2",
     "vite": "^8"
