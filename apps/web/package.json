@@ -17,9 +17,9 @@
     "@autana/ui": "workspace:*",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "astro": "^7.4.12",
-    "axios": "^1.21.1",
-    "lucide-react": "^1.83.0",
+    "astro": "^7.4.14",
+    "axios": "^1.22.0",
+    "lucide-react": "^1.88.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"
@@ -28,7 +28,7 @@
     "@astrojs/check": "^0.9",
     "@tailwindcss/vite": "^4",
     "@types/node": "^24",
-    "oxlint": "^1.58.0",
+    "oxlint": "^1.96.0",
     "oxlint-tsgolint": "^7.0.2009",
     "typescript": "~6.0.2"
   }
